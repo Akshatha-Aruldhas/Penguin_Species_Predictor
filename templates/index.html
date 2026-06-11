@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penguin Species Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='random.css') }}">
+</head>
+<body>
+
+<div class="penguin-card">
+
+    <div class="penguin-face">
+        <div class="eye"><div class="pupil"></div></div>
+        <div class="eye"><div class="pupil"></div></div>
+    </div>
+
+    <div class="beak"></div>
+
+    <div class="form-container">
+
+        <h1>Penguin Species Predictor</h1>
+
+        <p class="subtitle">
+            Predict penguin species using biological measurements
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <div class="input-group">
+                <label>Bill Length (mm)</label>
+                <input type="number"
+                       name="bill_length"
+                       step="0.1"
+                       placeholder="e.g. 39.1"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Bill Depth (mm)</label>
+                <input type="number"
+                       name="bill_depth"
+                       step="0.1"
+                       placeholder="e.g. 18.7"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Flipper Length (mm)</label>
+                <input type="number"
+                       name="flipper_length"
+                       placeholder="e.g. 181"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Body Mass (g)</label>
+                <input type="number"
+                       name="body_mass"
+                       placeholder="e.g. 3750"
+                       required>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Predict Species
+            </button>
+
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-card">
+            <h3>Prediction Result</h3>
+            <p>{{ prediction_text }}</p>
+
+            <a href="/" class="reset-btn">
+                Try Another Prediction
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <div class="feet">
+        <div class="foot"></div>
+        <div class="foot"></div>
+    </div>
+
+</div>
+
+</body>
+</html>
